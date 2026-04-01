@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Архив статей</title>
+    <link rel="stylesheet" href="{% static 'css/archive.css' %}">
+</head>
+<body>
+<div class="header">
+    <img class="logo" src="{% static 'img/dpb-logo.png' %}" />
+
+    <div class="header-content">
+        <div class="header-text-area">
+            <p class="service-title">Коллективный блог</p>
+            <div class="header-links">
+                <a href="{% url 'register' %}" class="register-link">Регистрация</a>
+                <a href="{% url 'login' %}" class="register-link">Вход</a>
+            </div>
+        </div>
+
+        <div class="icons-for-parallax">
+            <img class="icon-for-parallax-first" src="{% static 'img/somefile.png' %}">
+            <img class="icon-for-parallax-second" src="{% static 'img/somefile.png' %}">
+            <img class="icon-for-parallax-third" src="{% static 'img/somefile.png' %}">
+        </div>
+    </div>
+</div>
+
+    <div class="archive">
+        {% for post in posts %}
+            <div class="one-post">
+                 <div class="one-post-shadow"></div>
+                <a href="{% url 'get_article' post.id %}" class="article-title">{{ post.title }}</a>
+                <a href="#" class="fold-button">свернуть</a>
+                <div class="article-info">
+                    <div class="article-author">{{ post.author.username }}</div>
+                    <div class="article-created-date">{{ post.created_date }}</div>
+
+                </div>
+                <p class="article-text">{{ post.get_excerpt }}</p>
+
+            </div>
+        {% endfor %}
+    </div>
+
+    <script src="{% static 'js/jquery-4.0.0.min.js' %}"></script>
+    <script src="{% static 'js/parallax.js' %}"></script>
+    <script src="{% static 'js/fold-postv2.js' %}"></script>
+<script src="{% static 'js/highlight-post.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+body {
+    background: #1abc9c;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #ffffff;
+}
+
+.article-author{
+    font-weight: bold;
+    font-size: 18px;
+    width: 50%;
+    float: left;
+}
+.article-title{
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: bold;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-created-date {
+    text-align: right;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.archive {
+    width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.archive img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header img{
+    width: 318px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header {
+  position: relative;
+}
+.fold-button{
+    float: right;
+    color: #ffffff;
+  font-size: 16px;
+  margin-left: 10px;
+}
+
+.greeting {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.create_article, .logout, .login, .register {
+  color: #ffffff;
+  font-size: 16px;
+  margin-left: 10px;
+}
+.auth-links {
+    width: 100%;
+    text-align: right;
+    box-sizing: border-box;
+}
+
+.auth-links a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.one-post.folded .article-author,
+.one-post.folded .article-created-date,
+.one-post.folded .article-text {
+    display: none;
+}

@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #1abc9c;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+/* Базовый хедер */
+.header {
+    width: 960px;        /* как у .archive */
+    margin: 0 auto;      /* центрируем по экрану */
+    padding: 20px 0;
+    background: #CAEAE4; /* фон хедера */
+}
+
+.logo {
+    display: block;
+    margin: 0 auto;      /* по центру горизонтально */
+    position: relative;   /* чтобы top работал */
+    top: 0;               /* начальная позиция */
+    transition: top 0.3s ease-out; /* плавное смещение */
+}
+
+/* Контейнер контента хедера */
+.header-content {
+    width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* левый и правый блоки */
+    align-items: flex-start;
+}
+
+/* Левый блок */
+.header-text-area {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Заголовок блога */
+.service-title {
+    font-weight: 900;
+    font-size: 36px;
+    color: #0B5D4D;
+    margin-top: 80px;
+    margin-left: 40px;
+    margin-bottom: 25px;
+}
+
+/* Ссылки под заголовком */
+.header-links {
+    display: flex;
+    justify-content: space-between;
+    width: 500px; /* регулируем под текст */
+}
+
+.register-link {
+    font-weight: 800; /* меньше жирности чем заголовок */
+    font-size: 28px;
+    margin-top: 90px;
+    margin-left: 40px;
+    color: #19B99A;
+    text-decoration: none; /* стандартное подчёркивание отключаем */
+    border-bottom: 3px solid #19B99A; /* линия снизу */
+    padding-bottom: 0px; /* расстояние между текстом и линией */
+}
+
+/* Параллакс-иконки справа */
+.icons-for-parallax {
+    position: relative;
+    width: 300px;
+    height: 530px;
+}
+
+.icons-for-parallax img {
+    position: absolute;
+    top: 0;
+    transition: all 0.3s ease;
+}
+
+.icon-for-parallax-first {
+    width: 200px;
+    margin-top: 250px;
+    margin-left: -100px;
+    z-index: 3;
+}
+
+.icon-for-parallax-second {
+    width: 175px;
+    margin-top: 160px;
+    margin-left: -10px;
+    z-index: 2;
+}
+
+.icon-for-parallax-third {
+    width: 150px;
+    margin-top: 60px;
+    margin-left: 60px;
+    z-index: 1;
+}
+
+/* Архив статей */
+.archive {
+    width: 960px;
+    margin: 0 auto;
+    background: #96DACD;
+    padding: 20px;
+}
+
+/* Один пост */
+.one-post {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(0,0,0,0);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Тень поста */
+.one-post-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.one-post:hover .one-post-shadow {
+    opacity: 0.1;
+}
+
+/* Заголовок статьи */
+.article-title {
+    display: inline-block;
+    color: #0B5D4D;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 10px 0;  /* снизу 10px отступ, сверху 0 */
+    text-decoration: none;
+    border-bottom: 3px solid #0B5D4D;
+    padding-bottom: 5px; /* немного увеличил расстояние линии от текста */
+}
+
+/* Кнопка свернуть */
+.fold-button {
+    float: right;
+    color: #0B5D4D;
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 10px;
+    margin-bottom: 10px; /* добавим отступ снизу от кнопки к следующему блоку */
+    text-decoration: none;
+    border-bottom: 1px solid #0B5D4D;
+    padding-bottom: 2px;
+    cursor: pointer;
+}
+
+/* Информация о статье */
+.article-author {
+    color: #0B5D4D;
+    font-weight: bold;
+    font-size: 18px;
+    float: left;
+    width: 50%;
+    margin-bottom: 5px;
+}
+
+.article-created-date {
+    color: #0B5D4D;
+    text-align: right;
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 5px;
+}
+
+.article-text {
+    color: #0B5D4D;
+    clear: both;
+    margin-top: 15px;
+}
+
+/* Свернутый пост */
+.one-post.folded .article-author,
+.one-post.folded .article-created-date,
+.one-post.folded .article-text {
+    display: none;
+}
